@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy": "npm run build && scp -i ~/.ssh/id_gcp -r ./dist/* tu_email@yam.crabdance.com:/home/tu_email/everest-frontend"
   },
   "dependencies": {
     "react": "^19.3.1",
