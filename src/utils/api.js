@@ -46,4 +46,5 @@ export const addNewCustomer = async (customerData) => {
     customerList.push(customer);
     localStorage.setItem("customers", JSON.stringify(customerList));
     return customer; 
-}
+};
+
