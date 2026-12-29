@@ -32,3 +32,18 @@ export const getCustomerById = async (customerId) => {
     return customer;
     
 };
+
+export const addNewCustomer = async (customerData) => {
+    const customerList = localStorageData("customers", initialCustomers);
+    const customer = {
+        ...customerData, 
+        id: customerList.length + 1, 
+        registrationDate: new Date().toISOString(),
+        creatorUserId: 1,
+        isActive: true,
+    };
+
+    customerList.push(customer);
+    localStorage.setItem("customers", JSON.stringify(customerList));
+    return customer; 
+}
