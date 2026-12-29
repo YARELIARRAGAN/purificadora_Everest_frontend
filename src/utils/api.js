@@ -1,25 +1,34 @@
 import { initialRoutes, initialCustomers } from "./initialData";
 
+function localStorageData (list, initialData ) {
+    const savedData = localStorage.getItem(`${list}`);
+
+    if(savedData === null) {
+        localStorage.setItem(`${list}`, JSON.stringify(initialData));
+    }
+
+    const dataList = JSON.parse(localStorage.getItem(`${list}`));
+    return dataList;
+};
+
 export const getRoutes = async () => {
-    const savedRoutes = localStorage.getItem("routes");
-    
-    if(savedRoutes === null) {
-        localStorage.setItem("routes", JSON.stringify(initialRoutes));
-    }  
-    return JSON.parse(localStorage.getItem("routes"));
-        
+   return localStorageData("routes", initialRoutes);
 };
 
 export const getCustomersByRoute = async (routeId) => {
-    const savedCustomers = localStorage.getItem("customers");
+   
+    const customerList = localStorageData("customers", initialCustomers);
 
-    if(savedCustomers === null) {
-        localStorage.setItem("customers", JSON.stringify(initialCustomers));
-    }
-
-    const customersList = JSON.parse(localStorage.getItem("customers")); 
-    const customersByRoute = customersList.filter((customer) => customer.routeId === routeId);
-    
+    const customersByRoute = customerList.filter((customer) => customer.routeId === routeId);
     return customersByRoute;
 
+};
+
+export const getCustomerById = async (customerId) => {
+  
+    const customerList = localStorageData("customers", initialCustomers);
+
+    const customer = customerList.find((customer) => customer.id === customerId);
+    return customer;
+    
 };
