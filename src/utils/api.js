@@ -1,5 +1,7 @@
 import { initialRoutes, initialCustomers } from "./initialData";
 
+const MAX_POSITION_IN_ROUTE = 1000;
+
 function localStorageData (list, initialData ) {
     const savedData = localStorage.getItem(`${list}`);
 
@@ -20,7 +22,11 @@ export const getCustomersByRoute = async (routeId) => {
     const customerList = localStorageData("customers", initialCustomers);
 
     const customersByRoute = customerList.filter((customer) => customer.routeId === routeId);
-    return customersByRoute;
+    const customersInOrder = customersByRoute.sort((a, b) => 
+     (a.sequenceInRoute ?? MAX_POSITION_IN_ROUTE) - (b.sequenceInRoute ?? MAX_POSITION_IN_ROUTE)
+    );
+    
+    return customersInOrder;
 
 };
 
