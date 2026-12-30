@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import "./RouteCustomers.css";
 import { getCustomersByRoute } from "../../../../utils/api";
+import CustomerCard from "../CustomerCard/CustomerCard";
 
 function RouteCustomers() {
   const [customersInRoute, setCustomersInRoute] = useState([]);
@@ -24,9 +25,7 @@ function RouteCustomers() {
       <ul className="route-customers__list list">
         {customersInRoute.map((customer) => {
           return <li key={customer.id} className="route-customers__customer">
-            <p className="route-customers__name">
-                {customer.name}  
-            </p>
+            <CustomerCard customer={customer} />
           </li>;
         })}
       </ul>
