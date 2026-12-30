@@ -17,11 +17,10 @@ function RouteList() {
         })();
     }, []);
 
-    console.log(routes);
     return (
         <section className="route-list">
             <h1 className="route-list__title">Todas las rutas</h1>
-            <ul className="route-list__list">
+            <ul className="route-list__list list">
                 {
                  routes.map((route) => {
                     return <li key={route.id} className="route-list__route">
