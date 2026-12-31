@@ -54,3 +54,6 @@ export const addNewCustomer = async (customerData) => {
     return customer; 
 };
 
+export const getCustomers = async () => {
+    return localStorageData("customers", initialCustomers);
+};
