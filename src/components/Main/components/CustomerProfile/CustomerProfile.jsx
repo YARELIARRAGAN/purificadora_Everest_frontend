@@ -27,7 +27,7 @@ function CustomerProfile() {
     return (
       <>
         <p className="customer-profile__preloader">Cliente no existe</p>
-        <Link to="/routes/1" className="customer-profile__back">
+        <Link to="/routes/" className="customer-profile__back">
           ‹ Volver a la ruta
         </Link>
       </>
@@ -36,7 +36,7 @@ function CustomerProfile() {
 
   return (
     <section className="customer-profile">
-      <Link to="/routes/1" className="customer-profile__back">
+      <Link to={`/routes/${customer.routeId}`} className="customer-profile__back">
         ‹ Volver a la ruta
       </Link>
       <h1 className="customer-profile__title">{customer.name}</h1>
